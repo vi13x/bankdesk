@@ -1,0 +1,15 @@
+# Allow only reviewed source files at the repository root.
+/*
+!/.gitignore
+!/README.md
+!/app.py
+!/core.py
+!/assistant_local.py
+!/builder.py
+!/companion.py
+!/results.py
+!/instance.py
+!/catalog.json
+!/chevron.svg
+!/requirements.txt
+!/build.py

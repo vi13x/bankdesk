@@ -1,0 +1,4 @@
+PySide6-Essentials==6.8.3
+psycopg[binary]==3.3.9
+openpyxl==3.1.5
+sqlglot==30.35.0

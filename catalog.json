@@ -1,0 +1,205 @@
+[
+  {
+    "id": "ЛР5-1",
+    "group": "ЛР5",
+    "title": "01. Клиенты, зарегистрированные до июня 2023",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT p.last_name, p.first_name, p.patronymic,\nu.phone_number, u.registration_date\nFROM public.users AS u\nJOIN public.passports AS p ON p.id = u.passport_id\nWHERE u.registration_date < '2023-06-01';"
+  },
+  {
+    "id": "ЛР5-2",
+    "group": "ЛР5",
+    "title": "02. Должности: стаж 2 года и зарплата до 3000",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT position_name, required_experience, max_salary\nFROM public.positions\nWHERE required_experience = '2 года' AND max_salary <= 3000.00;"
+  },
+  {
+    "id": "ЛР5-3",
+    "group": "ЛР5",
+    "title": "03. Сотрудники кредитного отдела",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT id, department, salary\nFROM public.employees\nWHERE department LIKE '%Кредит%';"
+  },
+  {
+    "id": "ЛР5-4",
+    "group": "ЛР5",
+    "title": "04. Дата приёма или высокая зарплата",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT id, department, hire_date, salary\nFROM public.employees\nWHERE hire_date < '2021-01-01' OR salary > 4000.00;"
+  },
+  {
+    "id": "ЛР5-5",
+    "group": "ЛР5",
+    "title": "05. Счета в иностранных валютах",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT account_number, currency, balance\nFROM public.accounts\nWHERE NOT (currency = 'BYN');"
+  },
+  {
+    "id": "ЛР5-6",
+    "group": "ЛР5",
+    "title": "06. Клиенты до сортировки",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT id, phone_number, registration_date\nFROM public.users;"
+  },
+  {
+    "id": "ЛР5-7",
+    "group": "ЛР5",
+    "title": "07. Клиенты по дате регистрации и ФИО",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT p.last_name, p.first_name, p.patronymic,\nu.phone_number, u.registration_date\nFROM public.users AS u\nJOIN public.passports AS p ON p.id = u.passport_id\nORDER BY u.registration_date DESC,\np.last_name ASC, p.first_name ASC, p.patronymic ASC;"
+  },
+  {
+    "id": "ЛР5-8",
+    "group": "ЛР5",
+    "title": "08. Сочетания сотрудников и должностей — CROSS JOIN",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT e.id AS employee_id, p.position_name\nFROM public.employees AS e\nCROSS JOIN public.positions AS p;"
+  },
+  {
+    "id": "ЛР5-9",
+    "group": "ЛР5",
+    "title": "09. Сотрудники и паспорта — INNER JOIN",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT e.department, e.salary, p.last_name, p.first_name\nFROM public.employees AS e\nINNER JOIN public.passports AS p ON e.passport_id = p.id;"
+  },
+  {
+    "id": "ЛР5-10",
+    "group": "ЛР5",
+    "title": "10. Счета и клиенты — LEFT JOIN",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT a.id, a.account_number, a.opening_date, u.phone_number\nFROM public.accounts AS a\nLEFT OUTER JOIN public.users AS u ON a.user_id = u.id;"
+  },
+  {
+    "id": "ЛР5-11",
+    "group": "ЛР5",
+    "title": "11. Паспорта и страны — RIGHT JOIN",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT p.last_name, c.name AS country_name\nFROM public.passports AS p\nRIGHT OUTER JOIN public.countries AS c ON p.country_id = c.id;"
+  },
+  {
+    "id": "ЛР5-12",
+    "group": "ЛР5",
+    "title": "12. Клиенты и сотрудники — FULL JOIN",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT u.id AS client_id, e.id AS employee_id,\nCOALESCE(u.passport_id, e.passport_id) AS passport_id\nFROM public.users AS u\nFULL OUTER JOIN public.employees AS e\nON u.passport_id = e.passport_id;"
+  },
+  {
+    "id": "ЛР5-13",
+    "group": "ЛР5",
+    "title": "13. Имена: UPPER и LENGTH",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT id,\nUPPER(first_name) AS name_upper,\nLENGTH(first_name) AS name_length\nFROM public.passports;"
+  },
+  {
+    "id": "ЛР5-14",
+    "group": "ЛР5",
+    "title": "14. Расчёт зарплаты: ROUND и NOW",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT position_name,\nmax_salary,\nROUND(max_salary * 0.9, 2) AS salary_90_percent,\nNOW() AS current_timestamp_value\nFROM public.positions;"
+  },
+  {
+    "id": "ЛР6-1",
+    "group": "ЛР6",
+    "title": "01. Страны без паспортов",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT id AS country_id\nFROM public.countries\nEXCEPT\nSELECT country_id\nFROM public.passports\nORDER BY country_id;"
+  },
+  {
+    "id": "ЛР6-2",
+    "group": "ЛР6",
+    "title": "02. Разность стран с учётом повторений",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT country_id\nFROM public.passports\nEXCEPT ALL\nSELECT p.country_id\nFROM public.users AS u\nJOIN public.passports AS p ON p.id = u.passport_id\nORDER BY country_id;"
+  },
+  {
+    "id": "ЛР6-3",
+    "group": "ЛР6",
+    "title": "03. Страны клиентов и сотрудников",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT p.country_id\nFROM public.users AS u\nJOIN public.passports AS p ON p.id = u.passport_id\nINTERSECT\nSELECT p.country_id\nFROM public.employees AS e\nJOIN public.passports AS p ON p.id = e.passport_id\nORDER BY country_id;"
+  },
+  {
+    "id": "ЛР6-4",
+    "group": "ЛР6",
+    "title": "04. Пересечение с учётом повторений",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT p.country_id\nFROM public.users AS u\nJOIN public.passports AS p ON p.id = u.passport_id\nINTERSECT ALL\nSELECT p.country_id\nFROM public.employees AS e\nJOIN public.passports AS p ON p.id = e.passport_id\nORDER BY country_id;"
+  },
+  {
+    "id": "ЛР6-5",
+    "group": "ЛР6",
+    "title": "05. Объединение стран без повторений",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT p.country_id\nFROM public.users AS u\nJOIN public.passports AS p ON p.id = u.passport_id\nUNION\nSELECT p.country_id\nFROM public.employees AS e\nJOIN public.passports AS p ON p.id = e.passport_id\nORDER BY country_id;"
+  },
+  {
+    "id": "ЛР6-6",
+    "group": "ЛР6",
+    "title": "06. Объединение стран с повторениями",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT p.country_id\nFROM public.users AS u\nJOIN public.passports AS p ON p.id = u.passport_id\nUNION ALL\nSELECT p.country_id\nFROM public.employees AS e\nJOIN public.passports AS p ON p.id = e.passport_id\nORDER BY country_id;"
+  },
+  {
+    "id": "ЛР6-7",
+    "group": "ЛР6",
+    "title": "07. Количество сотрудников и границы зарплат",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT COUNT(*) AS employee_count,\n       MIN(salary) AS min_salary,\n       MAX(salary) AS max_salary\nFROM public.employees;"
+  },
+  {
+    "id": "ЛР6-8",
+    "group": "ЛР6",
+    "title": "08. Статистика остатков по валютам",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT currency,\n       SUM(balance) AS total_balance,\n       ROUND(AVG(balance), 2) AS average_balance\nFROM public.accounts\nGROUP BY currency\nORDER BY currency;"
+  },
+  {
+    "id": "ЛР6-9",
+    "group": "ЛР6",
+    "title": "09. Страны с несколькими клиентами",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT c.id, c.name,\n       COUNT(u.id) AS client_count\nFROM public.countries AS c\nJOIN public.passports AS p ON p.country_id = c.id\nJOIN public.users AS u ON u.passport_id = p.id\nGROUP BY c.id, c.name\nHAVING COUNT(u.id) > 1\nORDER BY client_count DESC, c.id;"
+  },
+  {
+    "id": "ЛР6-10",
+    "group": "ЛР6",
+    "title": "10. Клиенты со счетами в BYN",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT id, phone_number, email\nFROM public.users\nWHERE id IN (\n    SELECT user_id\n    FROM public.accounts\n    WHERE currency = 'BYN'\n)\nORDER BY id;"
+  },
+  {
+    "id": "ЛР6-11",
+    "group": "ЛР6",
+    "title": "11. Клиенты с успешными транзакциями",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT u.id, u.phone_number, u.email\nFROM public.users AS u\nWHERE EXISTS (\n    SELECT 1\n    FROM public.transactions AS t\n    WHERE t.user_id = u.id\n      AND t.status = 'Успешно'\n)\nORDER BY u.id;"
+  },
+  {
+    "id": "ЛР6-12",
+    "group": "ЛР6",
+    "title": "12. Сотрудники с зарплатой выше средней",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT id, department, salary\nFROM public.employees\nWHERE salary > (\n    SELECT AVG(salary)\n    FROM public.employees\n)\nORDER BY salary DESC, id;"
+  },
+  {
+    "id": "ЛР6-13",
+    "group": "ЛР6",
+    "title": "13. Отделы с фондом зарплат выше среднего",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT department,\n       SUM(salary) AS department_payroll\nFROM public.employees\nGROUP BY department\nHAVING SUM(salary) > (\n    SELECT AVG(s.department_payroll)\n    FROM (\n        SELECT department,\n               SUM(salary) AS department_payroll\n        FROM public.employees\n        GROUP BY department\n    ) AS s\n)\nORDER BY department_payroll DESC, department;"
+  },
+  {
+    "id": "ЛР6-14",
+    "group": "ЛР6",
+    "title": "14. Доли зарплат сотрудников",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "SELECT id, department, salary,\n       ROUND(\n           salary * 100.0 / NULLIF(\n               (SELECT SUM(salary) FROM public.employees),\n               0\n           ), 2\n       ) AS salary_share_percent\nFROM public.employees\nORDER BY salary_share_percent DESC, id;"
+  },
+  {
+    "id": "ЛР6-15",
+    "group": "ЛР6",
+    "title": "15. Сводная статистика по отделам",
+    "description": "Учебный пример SQL-запроса для банковской схемы.",
+    "sql": "WITH department_stats AS (\n    SELECT department,\n           COUNT(*) AS employee_count,\n           SUM(salary) AS total_salary,\n           ROUND(AVG(salary), 2) AS average_salary\n    FROM public.employees\n    GROUP BY department\n)\nSELECT department, employee_count,\n       total_salary, average_salary\nFROM department_stats\nWHERE employee_count >= 2\nORDER BY average_salary DESC, department;"
+  }
+]
